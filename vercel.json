@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/blog-sitemap"
+    },
+    {
+      "source": "/blog/feed.xml",
+      "destination": "/api/blog-feed"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/blog"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/blog?redirect=1"
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/api/blog-post?slug=:slug"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog-post?slug=:slug&redirect=1"
+    }
+  ]
+}

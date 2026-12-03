@@ -1,0 +1,7 @@
+.gemini/
+artifacts/
+*.zip
+*.log
+node_modules/
+.vercel/
+.env*

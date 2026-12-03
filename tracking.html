@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Track Your Booking – Machine Services</title>
+<meta name="description" content="Track your Samsung or LG washing machine service booking status in real-time."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+<style>
+.tracking-page{min-height:100vh;background:linear-gradient(160deg,#0A0E1A 0%,#12278a 50%,#0A1A3D 100%);padding:100px 0 60px;}
+.track-search-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:40px;max-width:580px;margin:0 auto 32px;}
+.track-search-card h1{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+.track-search-card > p{color:rgba(255,255,255,0.65);margin-bottom:28px;font-size:0.95rem;}
+.track-input-row{display:flex;gap:12px;}
+.track-input-row input{flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:13px 18px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.95rem;outline:none;}
+.track-input-row input::placeholder{color:rgba(255,255,255,0.4);}
+.track-input-row input:focus{border-color:var(--accent);}
+.track-input-row button{padding:13px 24px;background:var(--gradient);color:var(--white);border:none;border-radius:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:all 0.3s;}
+.track-input-row button:hover{transform:translateY(-2px);}
+
+#trackResult{max-width:740px;margin:0 auto;}
+.track-card{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.3);}
+.track-header{display:flex;justify-content:space-between;align-items:flex-start;padding:28px 32px;border-bottom:1px solid #F3F4F6;flex-wrap:wrap;gap:12px;}
+.track-booking-id{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700;color:var(--blue);}
+.track-date{color:var(--gray);font-size:0.85rem;margin-top:4px;}
+
+.track-steps-bar{display:flex;padding:32px 24px;gap:0;position:relative;overflow-x:auto;}
+.track-steps-bar::before{content:'';position:absolute;top:50px;left:80px;right:80px;height:3px;background:#E5E7EB;z-index:0;}
+.track-step{flex:1;min-width:90px;text-align:center;position:relative;z-index:1;}
+.step-circle{width:44px;height:44px;border-radius:50%;background:#E5E7EB;color:var(--gray);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:0.85rem;font-weight:700;transition:all 0.4s;border:3px solid #E5E7EB;}
+.track-step.done .step-circle{background:var(--gradient);color:var(--white);border-color:transparent;box-shadow:0 4px 16px rgba(20,40,160,0.3);}
+.track-step.active .step-circle{background:var(--white);border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 4px rgba(20,40,160,0.12);}
+.track-step p{font-size:0.72rem;color:var(--gray);font-weight:500;line-height:1.3;}
+.track-step.done p,.track-step.active p{color:var(--blue);font-weight:600;}
+
+.track-details{padding:24px 32px;border-bottom:1px solid #F3F4F6;}
+.track-detail-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F9FAFB;gap:16px;}
+.track-detail-row:last-child{border-bottom:none;}
+.track-detail-row span{color:var(--gray);font-size:0.85rem;min-width:130px;}
+.track-detail-row strong{color:var(--dark);font-size:0.9rem;text-align:right;}
+.track-actions{padding:24px 32px;display:flex;gap:12px;flex-wrap:wrap;}
+
+#notFound{max-width:580px;margin:0 auto;text-align:center;padding:40px;background:rgba(255,255,255,0.06);border-radius:24px;border:1px solid rgba(255,255,255,0.1);display:none;}
+#notFound .emoji{font-size:3rem;margin-bottom:16px;}
+#notFound h3{color:var(--white);font-size:1.2rem;margin-bottom:8px;}
+#notFound p{color:rgba(255,255,255,0.6);font-size:0.9rem;}
+#notFound a{color:var(--accent);}
+</style>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+<!-- SEO: canonical + social tags -->
+<link rel="canonical" href="https://www.washingmachinerepairchennai.in/tracking.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AllBrand Repair" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Track Your Booking – Machine Services" />
+<meta property="og:description" content="Track your Samsung or LG washing machine service booking status in real-time." />
+<meta property="og:url" content="https://www.washingmachinerepairchennai.in/tracking.html" />
+<meta property="og:image" content="https://www.washingmachinerepairchennai.in/assets/images/washing-machine-hero.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="896" />
+<meta property="og:image:alt" content="Washing machine repair technician service in Chennai" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Track Your Booking – Machine Services" />
+<meta name="twitter:description" content="Track your Samsung or LG washing machine service booking status in real-time." />
+<meta name="twitter:image" content="https://www.washingmachinerepairchennai.in/assets/images/washing-machine-hero.jpg" />
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><img src="assets/images/logo.jpg" alt="Machine Service Logo" class="logo-img"><div class="logo-text">Machine<span>Service</span></div></a>
+    <div class="nav-cta">
+      <a href="booking.html" class="btn btn-primary btn-sm">📋 Book Service</a>
+      <a href="tel:7358535554" class="btn btn-secondary btn-sm">📞 Call</a>
+    </div>
+  </div>
+</nav>
+
+<div class="tracking-page">
+  <div class="container">
+    <a href="index.html" class="back-link" style="color:rgba(255,255,255,0.7);">← Back to Home</a>
+    <div class="track-search-card">
+      <h1>📍 Track Your Booking</h1>
+      <p>Enter your Booking ID (e.g., SLR-20260509-1234) or your registered Mobile Number to see your service status.</p>
+      <form action="javascript:void(0);" id="trackForm">
+        <div class="track-input-row">
+          <input type="text" id="trackQuery" placeholder="Booking ID or Mobile Number" required/>
+          <button type="submit">🔍 Track</button>
+        </div>
+      </form>
+    </div>
+    <div id="trackResult" style="display:none;"></div>
+    <div id="notFound">
+      <div class="emoji">🔍</div>
+      <h3>Booking Not Found</h3>
+      <p>No booking was found for that ID or mobile number. Please check and try again, or <a href="booking.html">make a new booking</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="fab-container">
+  <a href="https://wa.me/917358535554" target="_blank" class="fab fab-wa" aria-label="WhatsApp">💬<span class="fab-tooltip">WhatsApp</span></a>
+  <a href="tel:7358535554" class="fab fab-call" aria-label="Call">📞<span class="fab-tooltip">Call Now</span></a>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/tracking.js"></script>
+</body>
+</html>
