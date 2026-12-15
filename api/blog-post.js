@@ -136,6 +136,7 @@ ${seo.faqs.map((f) => `                    <details class="faq-item"><summary>${
   const authorName = post.author?.name || 'AllBrand Repair Team'
 
   const html = renderPage({
+    footerPosts: related,
     head: seoHead({
       title: seoTitle,
       description,

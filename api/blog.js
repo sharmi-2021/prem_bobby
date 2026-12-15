@@ -73,6 +73,7 @@ export default async function handler(req, res) {
   }
 
   const html = renderPage({
+    footerPosts: posts.slice(0, 2),
     head: seoHead({
       title: 'Washing Machine Repair Tips & Guides | AllBrand Repair Chennai Blog',
       description,

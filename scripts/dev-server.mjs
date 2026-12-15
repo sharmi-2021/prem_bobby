@@ -8,6 +8,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import blogHandler from '../api/blog.js'
 import postHandler from '../api/blog-post.js'
+import fullSitemapHandler from '../api/sitemap.js'
 import sitemapHandler from '../api/blog-sitemap.js'
 import feedHandler from '../api/blog-feed.js'
 
@@ -48,6 +49,7 @@ http
       if (!pathname.startsWith('/api/') && !pathname.startsWith('/node_modules/') && (await serveFile(pathname, res))) return
       // Same order and behaviour as the rewrites in vercel.json
       const query = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams)
+      if (pathname === '/sitemap.xml') return await fullSitemapHandler(req, res)
       if (pathname === '/blog-sitemap.xml') return await sitemapHandler(req, res)
       if (pathname === '/blog/feed.xml') return await feedHandler(req, res)
       if (pathname === '/blog/') return await blogHandler(req, res)

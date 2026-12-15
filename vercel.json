@@ -1,6 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/sitemap.js": {
+      "includeFiles": "sitemap-pages.xml"
+    }
+  },
   "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
     {
       "source": "/blog-sitemap.xml",
       "destination": "/api/blog-sitemap"
